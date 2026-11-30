@@ -8,6 +8,7 @@ Usage:
 # AI use: Claude was used for the initial draft and for helping in reviews.
 
 from params import parse_args
+from cache import cache_results
 from calc import cache_values, memory_values
 from output import (
     print_header,
@@ -15,6 +16,7 @@ from output import (
     print_cache_values,
     print_memory_values,
     print_vm_results,
+    print_cache_results,
 )
 from vm import simulate
 
@@ -28,10 +30,10 @@ def main(argv=None):
     print_cache_values(cache_values(p))
     print_memory_values(memory_values(p))
 
-    # Milestone 2: virtual memory simulation
-    print_vm_results(p, simulate(p))
-
-    # Milestone 3: cache simulation
+    # Milestones 2 and 3: every address goes through the page table, then the cache
+    vm, cache = simulate(p)
+    print_vm_results(p, vm)
+    print_cache_results(cache_results(p, cache, vm["faults"]))
 
 
 if __name__ == "__main__":
