@@ -6,7 +6,7 @@ import argparse
 import os
 
 CACHE_SIZES = [8 * 2**i for i in range(11)]  # 8 KB to 8192 KB
-BLOCK_SIZES = [8, 16, 32, 64]
+BLOCK_SIZES = [4, 8, 16, 32, 64]
 ASSOCIATIVITIES = [1, 2, 4, 8, 16]
 POLICIES = {"RR": "Round Robin", "RND": "Random"}
 MEMORY_SIZES = [128 * 2**i for i in range(6)]  # 128 MB to 4096 MB

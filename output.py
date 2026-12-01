@@ -80,3 +80,30 @@ def print_vm_results(p, v):
         print(f"        Used Page Table Entries: {pt['used']}  ({pt['percent']:5.2f}%)")
         print(f"        Page Table Wasted: {pt['wasted']} bytes")
         print()
+
+
+def print_cache_results(v):
+    col = 24  # the spec's sample puts these values further left
+    print("***** CACHE SIMULATION RESULTS *****")
+    print()
+    line("Total Cache Accesses:", f"{v['accesses']}  ({v['addresses']} addresses)", col)
+    line("--- Instruction Bytes:", v["instruction_bytes"], col)
+    line("--- SrcDst Bytes:", v["data_bytes"], col)
+    line("Cache Hits:", v["hits"], col)
+    line("Cache Misses:", v["misses"], col)
+    line("--- Compulsory Misses:", v["compulsory"], col)
+    line("--- Conflict Misses:", v["conflict"], col)
+    print()
+    print()
+    print("***** *****  CACHE HIT & MISS RATE:  ***** *****")
+    print()
+    line("Hit  Rate:", f"{v['hit_rate']:.4f}%", col)
+    line("Miss Rate:", f"{v['miss_rate']:.4f}%", col)
+    line("CPI:", f"{v['cpi']:.2f} Cycles/Instruction  ({v['instructions']})", col)
+    line(
+        "Unused Cache Space:",
+        f"{v['unused_kb']:.2f} KB / {v['impl_kb']:.2f} KB = {v['unused_percent']:.2f}%"
+        f"  Waste: ${v['waste']:.2f}/chip",
+        col,
+    )
+    line("Unused Cache Blocks:", f"{v['unused']} / {v['blocks']}", col)
